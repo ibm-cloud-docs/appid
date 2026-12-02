@@ -2,7 +2,7 @@
 
 copyright:
   years: 2017, 2026
-lastupdated: "2026-11-02"
+lastupdated: "2026-12-02"
 
 keywords: obtain tokens, return tokens, authorized, authorization, access management, client id, secret, tenant id, app security, identity token
 
@@ -109,24 +109,6 @@ With a client ID and secret, you can obtain access and identity tokens by using 
    {: codeblock}
    {: curl}
 
-   ```swift
-   // iOS Swift example
-
-   class delegate : TokenResponseDelegate {
-      public func onAuthorizationSuccess(accessToken: AccessToken?, identityToken: IdentityToken?, refreshToken: RefreshToken?, response:Response?) {
-      //User authenticated
-      }
-
-      public func onAuthorizationFailure(error: AuthorizationError) {
-      //Exception occurred
-      }
-   }
-
-   AppID.sharedInstance.signinWithResourceOwnerPassword(username: username, password: password, delegate: delegate())
-   ```
-   {: codeblock}
-   {: swift}
-
    ```java
    AppID.getInstance().signinWithResourceOwnerPassword(getApplicationContext(), username, password, new TokenResponseListener() {
       @Override
@@ -165,20 +147,3 @@ With a client ID and secret, you can obtain access and identity tokens by using 
    ```
    {: codeblock}
    {: javascript}
-
-   ```swift
-   // Server-side swift example
-
-   let options = [
-      "clientId": "<clientID>",
-      "secret": "<secret>",
-      "tenantId": "<tenantID>",
-      "oauthServerUrl": "<oauthServerURL>",
-      "redirectUri": "<appURL>" + CALLBACK_URL
-   ]
-   let webappKituraCredentialsPlugin = WebAppKituraCredentialsPlugin(options: options)
-   let kituraCredentials = Credentials()
-   kituraCredentials.register(plugin: webappKituraCredentialsPlugin)
-   ```
-   {: codeblock}
-   {: swift}

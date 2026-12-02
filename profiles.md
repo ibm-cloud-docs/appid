@@ -2,9 +2,9 @@
 
 copyright:
   years: 2017, 2026
-lastupdated: "2026-11-02"
+lastupdated: "2026-12-02"
 
-keywords: profile, custom attributes, predefined attributes, attributes, app users, app interaction, personalized experience, access user info, identity provider information, access token, authentication, user sign in, android, java, node, swift, ios, user, preferences
+keywords: profile, custom attributes, predefined attributes, attributes, app users, app interaction, personalized experience, access user info, identity provider information, access token, authentication, user sign in, java, node, user, preferences
 
 subcollection: appid
 
@@ -61,7 +61,7 @@ The easiest ways to work with user information are by using the GUI or an SDK. W
 ## Accessing attributes at run time
 {: #profile-access-runtime}
 
-After successful user authentication, your app receives access and identity tokens from {{site.data.keyword.appid_short_notm}}. The service automatically injects a subset of attributes into your access and identity tokens. If the information isn't in the token, you can use any of the following endpoints to find the information. 
+After successful user authentication, your app receives access and identity tokens from {{site.data.keyword.appid_short_notm}}. The service automatically injects a subset of attributes into your access and identity tokens. If the information isn't in the token, you can use any of the following endpoints to find the information.
 
 ### Accessing the `/userinfo` endpoint
 {: #profile-predefined-access}
@@ -79,19 +79,6 @@ To see the information about your users that is provided by your configured iden
    ```
    {: codeblock}
    {: curl}
-
-   ```swift
-   // iOS Swift example
-
-   AppID.sharedInstance.userProfileManager.getUserInfo(accessToken: String, identityToken: String?) { (error: Error?, userInfo: [String: Any]?) in guard 
-      let userInfo = userInfo, err == nil {
-         return // an error has occurred
-      }
-      // retrieved user info successfully
-   }
-   ```
-   {: codeblock}
-   {: swift}
 
    ```java
    AppID appId = AppID.getInstance();
@@ -129,32 +116,6 @@ To see the information about your users that is provided by your configured iden
    ```
    {: codeblock}
    {: javascript}
-
-   ```swift
-   // Server-side Swift example
-
-   let userProfileManager = UserProfileManager(options: options)
-   let accessToken = "<accessToken>"
-   let identityToken = "<identityToken>"
-
-   // If identity token is provided (recommended approach), response is validated against the identity token
-
-   userProfileManager.getUserInfo(accessToken: accessToken, identityToken: identityToken) { (err, userInfo) in guard 
-      let userInfo = userInfo, err == nil {
-      return
-      }
-   }
-
-   // Retrieve the UserInfo without any validation
-
-   userProfileManager.getUserInfo(accessToken: accessToken) { (err, userInfo) in guard 
-      let userInfo = userInfo, err == nil {
-      return
-      }
-   }
-   ```
-   {: codeblock}
-   {: swift}
 
    Example output:
    ```json
@@ -206,24 +167,6 @@ curl -X GET 'https://<region>.appid.cloud.ibm.com/api/v1/attributes'
 {: codeblock}
 {: curl}
 
-```swift
-//iOS Swift example
-
-func setAttribute(key: String, value: String, completionHandler: @escaping(Error?, [String:Any]?) -> Void)
-func setAttribute(key: String, value: String, accessTokenString: String, completionHandler: @escaping(Error?, [String:Any]?) -> Void)
-
-func getAttribute(key: String, completionHandler: @escaping(Error?, [String:Any]?) -> Void)
-func getAttribute(key: String, accessTokenString: String, completionHandler: @escaping(Error?, [String:Any]?) -> Void)
-
-func getAttributes(completionHandler: @escaping(Error?, [String:Any]?) -> Void)
-func getAttributes(accessTokenString: String, completionHandler: @escaping(Error?, [String:Any]?) -> Void)
-
-func deleteAttribute(key: String, completionHandler: @escaping(Error?, [String:Any]?) -> Void)
-func deleteAttribute(key: String, accessTokenString: String, completionHandler: @escaping(Error?, [String:Any]?) -> Void)
-```
-{: codeblock}
-{: swift}
-
 ```java
 void setAttribute(@NonNull String name, @NonNull String value, UserAttributeResponseListener listener);
 void setAttribute(@NonNull String name, @NonNull String value, @NonNull AccessToken accessToken, UserAttributeResponseListener listener);
@@ -268,17 +211,6 @@ userProfileManager.deleteAttribute(accessToken, name).then(function () {
 {: codeblock}
 {: javascript}
 
-```swift
-//Server-side Swift example
-
-func getAllAttributes(accessToken: String, completionHandler: (Swift.Error?, [String: Any]?) -> Void)
-func getAttribute(accessToken: String, attributeName: String, completionHandler: (Swift.Error?, [String: Any]?) -> Void)
-func setAttribute(accessToken: String, attributeName: String, attributeValue : "abc", completionHandler: (Swift.Error?, [String: Any]?) -> Void)
-func deleteAllAttributes(accessToken: String, completionHandler: (Swift.Error?, [String: Any]?) -> Void)
-```
-{: codeblock}
-{: swift}
-
 
 ## Setting custom attributes
 {: #profile-set-custom}
@@ -310,24 +242,6 @@ By default, custom attributes are modifiable and can be updated by using an {{si
       ```
       {: codeblock}
       {: curl}
-
-      ```swift
-      // iOS Swift example
-
-      class delegate : TokenResponseDelegate {
-         public func onAuthorizationSuccess(accessToken: AccessToken?, identityToken: IdentityToken?, refreshToken: RefreshToken?, response:Response?) {
-         //User authenticated
-         }
-
-         public func onAuthorizationFailure(error: AuthorizationError) {
-         //Exception occurred
-         }
-      }
-
-      AppID.sharedInstance.signinWithResourceOwnerPassword(username: username, password: password, delegate: delegate())
-      ```
-      {: codeblock}
-      {: swift}
 
       ```java
       AppID.getInstance().signinWithResourceOwnerPassword(getApplicationContext(), username, password, new TokenResponseListener() {
@@ -368,23 +282,6 @@ By default, custom attributes are modifiable and can be updated by using an {{si
       {: codeblock}
       {: javascript}
 
-      ```swift
-      // Server-side swift example
-
-      let options = [
-         "clientId": "<clientID>",
-         "secret": "<secret>",
-         "tenantId": "<tenantID>",
-         "oauthServerUrl": "<oauthServerURL>",
-         "redirectUri": "<appURL>" + CALLBACK_URL
-      ]
-      let webappKituraCredentialsPlugin = WebAppKituraCredentialsPlugin(options: options)
-      let kituraCredentials = Credentials()
-      kituraCredentials.register(plugin: webappKituraCredentialsPlugin)
-      ```
-      {: codeblock}
-      {: swift}
-
 
 
 4. By using the `attributes` endpoint, make a PUT request.
@@ -396,19 +293,6 @@ By default, custom attributes are modifiable and can be updated by using an {{si
    ```
    {: codeblock}
    {: curl}
-
-   ```swift
-   // iOS Swift example
-
-   AppID.sharedInstance.userProfileManager?.setAttribute("key", "value") { (error, result) in
-      guard let result = result, error == nil else {
-         return // an error has occurred
-      }
-   // attributes recieved as a Dictionary
-   })
-   ```
-   {: codeblock}
-   {: swift}
 
    ```java
    appId.getUserProfileManager().setAttribute(name, value, useThisToken, new UserProfileResponseListener() {
@@ -438,19 +322,3 @@ By default, custom attributes are modifiable and can be updated by using an {{si
    ```
    {: codeblock}
    {: javascript}
-
-   ```swift
-   // Server-side Swift
-
-   let userProfileManager = UserProfileManager(options: options)
-   let accesstoken = "access token"
-
-   userProfileManager.setAttribute(accessToken: accessToken, attributeName: "name", attributeValue : "abc") { (error, response) in
-      guard let response = response, error == error else {
-      return // an error has occurred
-      }
-      // attributes received as a Dictionary
-   }
-   ```
-   {: codeblock}
-   {: swift}

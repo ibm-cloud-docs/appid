@@ -2,7 +2,7 @@
 
 copyright:
   years: 2017, 2026
-lastupdated: "2026-11-02"
+lastupdated: "2026-12-02"
 
 keywords: getting started tutorial, getting started, App ID, sample app, authentication, sign in flow, authorization, app security, identity
 
@@ -16,7 +16,7 @@ completion-time: 10m
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Getting started with {{site.data.keyword.appid_short_notm}}
+# Getting started with {{site.data.keyword.appid_short_notm}} authentication
 {: #getting-started}
 {: toc-content-type="tutorial"}
 {: toc-completion-time="10m"}
@@ -51,7 +51,7 @@ That's it! You're ready to start configuring your application settings.
 You can use one of the preconfigured sample apps to get familiar with working with the service.
 {: shortdesc}
 
-Out of the box, the sample apps are configured with two identity providers and the ability to review authentication. Sample apps are offered in `iOS Swift`, `Android`, `Node.js`, `Java` and `Single-page application`. If you don't see a language in which you feel comfortable working, don't worry! You can integrate {{site.data.keyword.appid_short_notm}} into your own application by using the provided APIs.
+Out of the box, the sample apps are configured with two identity providers and the ability to review authentication. Sample apps are offered in `Node.js`, `Java` and `Single-page application`. If you don't see a language in which you feel comfortable working, don't worry! You can integrate {{site.data.keyword.appid_short_notm}} into your own application by using the provided APIs.
 
 To build a sample app:
 
@@ -67,8 +67,7 @@ To build a sample app:
 6. Customize the sign in widget.
    1. Add an image such as a brand logo by clicking **Select** and browsing your local system for an image to upload.
    2. Choose a color scheme by either selecting one of the color options or specifying in a hex value.
-   3. Change between web and mobile to see how the color scheme looks on each type of device.
-   4. When you're happy with your choices, click **Save Changes**.
+   3. When you're happy with your choices, click **Save Changes**.
 7. In a browser, refresh your login page. The changes that you made in the previous step are already visible.
 
 
