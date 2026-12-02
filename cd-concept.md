@@ -2,7 +2,7 @@
 
 copyright:
   years: 2017, 2026
-lastupdated: "2026-11-02"
+lastupdated: "2026-12-02"
 
 keywords: user registry, sign up, sign in, username, email, password, account settings, reset password, email sender, email verification, app security
 
@@ -15,7 +15,7 @@ subcollection: appid
 # What is Cloud Directory?
 {: #cd-concept}
 
-{{site.data.keyword.appid_full}} Cloud Directory is a scalable user registry for your mobile and web apps. Users sign up and sign in with their email or username and password. Pre-built functions handle email verification, password reset, account lockout, and self-service account management.
+{{site.data.keyword.appid_full}} Cloud Directory is a scalable user registry for your web apps. Users sign up and sign in with their email or username and password. Pre-built functions handle email verification, password reset, account lockout, and self-service account management.
 {: shortdesc}
 
 

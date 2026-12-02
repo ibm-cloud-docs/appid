@@ -2,9 +2,9 @@
 
 copyright:
   years: 2017, 2026
-lastupdated: "2026-11-02"
+lastupdated: "2026-12-02"
 
-keywords: authentication, authorization, identity, web flow, backend, identity management, anonymous auth, custom flow, mobile, app to app, kubernetes, ingress, istio, app security,
+keywords: authentication, authorization, identity, web flow, backend, identity management, anonymous auth, custom flow, app to app, kubernetes, ingress, istio, app security,
 
 subcollection: appid
 
@@ -16,7 +16,7 @@ subcollection: appid
 # Adding {{site.data.keyword.appid_short_notm}} to your application
 {: #adding-overview}
 
-{{site.data.keyword.appid_full}} lets you add authentication and authorization to any type of application. Choose from web, mobile, single-page, backend, or app-to-app flows, and securely authenticate users to deliver personalized experiences across all devices.
+{{site.data.keyword.appid_full}} lets you add authentication and authorization to any type of application. Choose from web, single-page, backend, or app-to-app flows, and securely authenticate users to deliver personalized experiences across all devices.
 {: shortdesc}
 
 Check out the following table to see how {{site.data.keyword.appid_short_notm}} fits into each type of application.
@@ -25,7 +25,6 @@ Check out the following table to see how {{site.data.keyword.appid_short_notm}} 
 |----|---|
 | [Single-page](/docs/appid?topic=appid-single-page) | You can use the single-page flow to securely authenticate users to your applications. An SPA runs entirely in your browser and does not require that the page be reloaded while the application is in use. |
 | [Web](/docs/appid?topic=appid-web-apps) | You can use the web flow to securely authenticate users to your application and protect your server-side resources. If your application has a backend that you manage, it's recommended that you use the web flow. |
-| [Mobile](/docs/appid?topic=appid-mobile-apps) | The {{site.data.keyword.appid_short_notm}} mobile flow is most helpful when you're developing applications that are made to be installed on a user's device as a native application.|
 | [Backend](/docs/appid?topic=appid-backend) | You can protect your development resources and API endpoints from unauthorized access and ensure the security of your app by using the backend flow. |
 | [Custom](/docs/appid?topic=appid-custom-auth) | Already have your own custom flow? No problem. You can use the custom identity flow to integrate {{site.data.keyword.appid_short_notm}}  with your app. |
 | [Anonymous](/docs/appid?topic=appid-anonymous) | With {{site.data.keyword.appid_short_notm}}, you can begin tracking a users activity before their initial sign-in to your app by using anonymous authentication. |
